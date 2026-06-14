@@ -1,0 +1,158 @@
+/* =============================================
+   THEME DEFINITIONS  (applied via data-theme on <html>)
+   Each theme overrides CSS custom properties.
+   ============================================= */
+
+/* --- DARK (default) --- */
+:root,
+[data-theme="dark"] {
+  --bg: #07070f;      --bg-2: #0d0d1a;    --bg-3: #12122a;
+  --card-bg: #0f0f1f; --border: #1e1e3a;
+  --accent: #6c63ff;  --accent-2: #a78bfa; --accent-dim: #6c63ff28;
+  --text: #e2e2f0;    --text-muted: #8888aa;
+  --glow-1: #6c63ff;  --glow-2: #a78bfa;
+  --grid-color: rgba(108,99,255,0.06);
+  --tl-line: linear-gradient(to bottom, #6c63ff, transparent);
+}
+
+/* --- CYBER (neon teal / green) --- */
+[data-theme="cyber"] {
+  --bg: #030a08;      --bg-2: #051410;    --bg-3: #071a16;
+  --card-bg: #050f0d; --border: #0a2820;
+  --accent: #00ffcc;  --accent-2: #39ff80; --accent-dim: #00ffcc22;
+  --text: #ccfff6;    --text-muted: #3a8a72;
+  --glow-1: #00ffcc;  --glow-2: #ff00aa;
+  --grid-color: rgba(0,255,204,0.05);
+  --tl-line: linear-gradient(to bottom, #00ffcc, transparent);
+}
+
+/* --- RETRO (amber terminal) --- */
+[data-theme="retro"] {
+  --bg: #090800;      --bg-2: #120f00;    --bg-3: #1c1600;
+  --card-bg: #0f0d00; --border: #2a2000;
+  --accent: #f59e0b;  --accent-2: #fcd34d; --accent-dim: #f59e0b22;
+  --text: #fff3cc;    --text-muted: #9a7a30;
+  --glow-1: #f59e0b;  --glow-2: #fb923c;
+  --grid-color: rgba(245,158,11,0.07);
+  --tl-line: linear-gradient(to bottom, #f59e0b, transparent);
+}
+
+/* --- BLOOD (red / ember) --- */
+[data-theme="blood"] {
+  --bg: #0a0404;      --bg-2: #140808;    --bg-3: #1c0c0c;
+  --card-bg: #0f0707; --border: #2a1010;
+  --accent: #ef4444;  --accent-2: #fb923c; --accent-dim: #ef444422;
+  --text: #ffe5e0;    --text-muted: #8a5050;
+  --glow-1: #ef4444;  --glow-2: #f97316;
+  --grid-color: rgba(239,68,68,0.06);
+  --tl-line: linear-gradient(to bottom, #ef4444, transparent);
+}
+
+/* --- OCEAN (sky blue / indigo) --- */
+[data-theme="ocean"] {
+  --bg: #040a14;      --bg-2: #06101c;    --bg-3: #081824;
+  --card-bg: #060d18; --border: #0a2240;
+  --accent: #0ea5e9;  --accent-2: #38bdf8; --accent-dim: #0ea5e922;
+  --text: #e0f0ff;    --text-muted: #4a7a9a;
+  --glow-1: #0ea5e9;  --glow-2: #818cf8;
+  --grid-color: rgba(14,165,233,0.06);
+  --tl-line: linear-gradient(to bottom, #0ea5e9, transparent);
+}
+
+/* --- SYNTHWAVE (hot pink / cyan sunset) --- */
+[data-theme="synthwave"] {
+  --bg: #120024;      --bg-2: #1a0633;    --bg-3: #240a40;
+  --card-bg: #16042b; --border: #3a1a5a;
+  --accent: #ff2e97;  --accent-2: #2de2e6; --accent-dim: #ff2e9722;
+  --text: #ffe6f7;    --text-muted: #9a6aaa;
+  --glow-1: #ff2e97;  --glow-2: #2de2e6;
+  --grid-color: rgba(255,46,151,0.07);
+  --tl-line: linear-gradient(to bottom, #ff2e97, transparent);
+}
+
+/* --- MATRIX (terminal green) --- */
+[data-theme="matrix"] {
+  --bg: #000800;      --bg-2: #001200;    --bg-3: #001a00;
+  --card-bg: #000f00; --border: #0a3a0a;
+  --accent: #00ff41;  --accent-2: #7fff8f; --accent-dim: #00ff4122;
+  --text: #ccffcc;    --text-muted: #3a8a3a;
+  --glow-1: #00ff41;  --glow-2: #008f20;
+  --grid-color: rgba(0,255,65,0.06);
+  --tl-line: linear-gradient(to bottom, #00ff41, transparent);
+}
+
+/* --- TOXIC (lime / chartreuse) --- */
+[data-theme="toxic"] {
+  --bg: #0a0f00;      --bg-2: #121a00;    --bg-3: #1a2400;
+  --card-bg: #0d1400; --border: #2a3a00;
+  --accent: #aaff00;  --accent-2: #d4ff66; --accent-dim: #aaff0022;
+  --text: #f0ffd6;    --text-muted: #7a8a4a;
+  --glow-1: #aaff00;  --glow-2: #66cc00;
+  --grid-color: rgba(170,255,0,0.06);
+  --tl-line: linear-gradient(to bottom, #aaff00, transparent);
+}
+
+/* --- GOLD (royal black & gold) --- */
+[data-theme="gold"] {
+  --bg: #0a0800;      --bg-2: #120e02;    --bg-3: #1a1404;
+  --card-bg: #0f0c02; --border: #3a2e0a;
+  --accent: #e6b800;  --accent-2: #ffd86b; --accent-dim: #e6b80022;
+  --text: #fff6dc;    --text-muted: #9a8a55;
+  --glow-1: #e6b800;  --glow-2: #b8860b;
+  --grid-color: rgba(230,184,0,0.05);
+  --tl-line: linear-gradient(to bottom, #e6b800, transparent);
+}
+
+/* --- MONO (noir grayscale) --- */
+[data-theme="mono"] {
+  --bg: #0a0a0a;      --bg-2: #121212;    --bg-3: #1a1a1a;
+  --card-bg: #0f0f0f; --border: #2a2a2a;
+  --accent: #9a9a9a;  --accent-2: #e8e8e8; --accent-dim: #ffffff14;
+  --text: #f0f0f0;    --text-muted: #777777;
+  --glow-1: #888888;  --glow-2: #cccccc;
+  --grid-color: rgba(255,255,255,0.05);
+  --tl-line: linear-gradient(to bottom, #aaaaaa, transparent);
+}
+
+/* =============================================
+   THEME-SPECIFIC EXTRA EFFECTS
+   ============================================= */
+
+/* Retro: subtle scanlines overlay */
+[data-theme="retro"] body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.12) 0px,
+    rgba(0,0,0,0.12) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Cyber: glitch cursor blink color */
+[data-theme="cyber"] .cursor { color: #00ffcc; }
+[data-theme="retro"] .cursor { color: #fcd34d; }
+[data-theme="blood"] .cursor { color: #fb923c; }
+[data-theme="ocean"] .cursor { color: #38bdf8; }
+[data-theme="synthwave"] .cursor { color: #2de2e6; }
+[data-theme="matrix"] .cursor { color: #7fff8f; }
+[data-theme="toxic"] .cursor { color: #d4ff66; }
+[data-theme="gold"] .cursor { color: #ffd86b; }
+[data-theme="mono"] .cursor { color: #e8e8e8; }
+
+/* ALL themes get the Synthwave-style CRT scanline overlay */
+body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.10) 1px,
+    transparent 1px, transparent 4px
+  );
+}
+
+/* Gold: warm dual shadow + glow */
+[data-theme="gold"] .hero-name { text-shadow: 2px 2px 0 #b8860b, -1px -1px 0 #ffd86b, 0 0 18px #e6b800, 0 0 38px #e6b80044; }

@@ -1,0 +1,21 @@
+# Admin dashboard — local only, not deployed
+admin/
+
+# Claude Code internal files
+.claude/
+
+# Local dev server
+serve.ps1
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Secrets
+*.env
+.env*
