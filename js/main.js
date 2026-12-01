@@ -57,10 +57,19 @@ function runBoot() {
   setTimeout(end, 4000);
 }
 
+/* Drafts come from the local admin, so only honour them on a local preview
+   (or with ?draft in the URL). On the live site visitors always get data.json,
+   even if this browser still holds an old draft. */
+function draftAllowed() {
+  const h = location.hostname;
+  return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]' ||
+         new URLSearchParams(location.search).has('draft');
+}
+
 async function loadPortfolioData() {
   // 1. localStorage draft (set by admin — gives instant preview without deploy)
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
+    const raw = draftAllowed() ? localStorage.getItem(DRAFT_KEY) : null;
     if (raw) {
       const d = JSON.parse(raw);
       d._isDraft = true;
@@ -254,6 +263,7 @@ function withHttp(v) { return /^https?:\/\//i.test(v) ? v : `https://${v}`; }
 function renderContact(contact) {
   const el = document.getElementById('contact-links');
   if (!el || !contact) return;
+  window._formEmail = contact.email || '';
   const items = [
     { icon:'&#9993;',   label:'Email',    val: contact.email,    href: contact.email    ? `mailto:${contact.email}` : null },
     { icon:'&#128222;', label:'Phone',    val: contact.phone,    href: contact.phone    ? `tel:${String(contact.phone).replace(/\s+/g,'')}` : null },
@@ -439,17 +449,47 @@ function setupContactForm() {
   const form   = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
   if (!form) return;
-  form.addEventListener('submit', e => {
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     if (!d.name || !d.email || !d.message) {
       status.textContent = '⚠ Please fill in all fields.'; status.style.color = '#f87171'; return;
     }
-    status.textContent = "✓ Transmission sent! I'll respawn in your inbox soon.";
+
+    const toEmail = window._formEmail || 'yahiafawzy000@gmail.com';
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '&#9203; Transmitting...'; }
     status.style.color = 'var(--accent-2)';
-    form.reset();
-    unlock('first-contact', '📡', 'First Contact');
-    setTimeout(() => (status.textContent = ''), 5000);
+    status.textContent = '> establishing uplink...';
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: d.name,
+          email: d.email,
+          message: d.message,
+          _subject: `🎮 Portfolio message from ${d.name}`,
+          _template: 'table'
+        })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === 'false') throw new Error(json.message || `HTTP ${res.status}`);
+
+      status.textContent = "✓ Transmission sent! I'll respawn in your inbox soon.";
+      status.style.color = 'var(--accent-2)';
+      form.reset();
+      unlock('first-contact', '📡', 'First Contact');
+    } catch (err) {
+      status.innerHTML = `✗ Uplink failed — reach me directly at <a href="mailto:${toEmail}" style="color:var(--accent-2)">${toEmail}</a>`;
+      status.style.color = '#f87171';
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+    }
+    setTimeout(() => { status.textContent = ''; status.innerHTML = ''; }, 8000);
   });
 }
 
