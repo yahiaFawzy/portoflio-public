@@ -10,7 +10,7 @@
     "subtitle": "Unity 3D Developer — 7+ years experiences.",
     "avatar": "assets/profile/a291e7b1-bcd4-48da-8fec-e5cfa5788f97c-copy.jpg",
     "shareImage": "",
-    "theme": "paper",
+    "theme": "synthwave",
     "locales": [
       "en",
       "ar"
@@ -32,8 +32,8 @@
       "z": 1.35
     },
     "themes": [
-      "paper",
       "synthwave",
+      "paper",
       "blueprint",
       "arctic"
     ],
