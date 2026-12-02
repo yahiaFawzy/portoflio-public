@@ -7,10 +7,10 @@
       "Team Leader",
       "VR / AR Specialist"
     ],
-    "subtitle": "Unity 3D Developer — 7+ years experiences.",
+    "subtitle": "Unity 3D Developer  7+ years experiences.",
     "avatar": "assets/profile/a291e7b1-bcd4-48da-8fec-e5cfa5788f97c-copy.jpg",
     "shareImage": "",
-    "theme": "synthwave",
+    "theme": "paper",
     "locales": [
       "en",
       "ar"
@@ -32,8 +32,8 @@
       "z": 1
     },
     "themes": [
-      "synthwave",
       "paper",
+      "synthwave",
       "blueprint",
       "arctic"
     ],
