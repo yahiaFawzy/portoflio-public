@@ -1,11 +1,12 @@
-# Admin dashboard — local only, not deployed
-admin/
+# This is the PRIVATE repo: site/, admin/ and scripts/ are all tracked here.
+# Only site/ is ever published (scripts/deploy.ps1 copies that folder alone).
 
 # Claude Code internal files
 .claude/
 
-# Local dev server
-serve.ps1
+# Local publish state + automatic data.json backups (per machine)
+.sync-state.json
+.backups/
 
 # OS
 Thumbs.db
