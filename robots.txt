@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yahiafawzy.github.io/portoflio-public/sitemap.xml
