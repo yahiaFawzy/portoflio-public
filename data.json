@@ -20,7 +20,9 @@
       "boot": "always",
       "cursor": true,
       "miniGame": true,
-      "level": "medium"
+      "level": "medium",
+      "gameLevel": "easy",
+      "gameRaise": -10
     },
     "availability": {
       "on": true,
@@ -45,7 +47,12 @@
       "testimonials": {},
       "contact": {},
       "hero": {}
-    }
+    },
+    "hideSubtitle": true,
+    "skillsStyle": "rings",
+    "footerText": "",
+    "hideFooter": true,
+    "hideFooterHint": true
   },
   "about": {
     "bio": [
@@ -395,11 +402,12 @@
     "email": "yahiafawzy000@gmail.com",
     "phone": "+20 109 714 5492",
     "whatsapp": "",
-    "website": "www.yahia.portoflio.com",
+    "website": "",
     "github": "github.com/yahiaFawzy",
     "linkedin": "linkedin.com/in/yahiafawzy",
     "itch": "",
-    "location": "Cairo, Egypt"
+    "location": "Cairo, Egypt",
+    "formKey": "70eefc4d-1b98-4fb5-9979-228aa867ee35"
   },
   "testimonials": []
 }

@@ -8,7 +8,7 @@ function render(d) {
   renderAbout(d.about, d.meta);
   renderExperience(d.experience);
   renderProjects(d.projects);
-  renderSkills(d.skills);
+  renderSkills(d.skills, d.meta);
   renderTestimonials(d.testimonials);
   renderContact(d.contact);
   renderSectionTexts(d.meta); numberSections();
@@ -108,9 +108,10 @@ function renderMeta(meta) {
     heroName.classList.toggle('is-arabic', /[؀-ۿ]/.test(name));
   }
   setText('hero-sub', tr(meta, 'subtitle'));
+  const heroSub = document.getElementById('hero-sub');
+  if (heroSub) heroSub.hidden = !!meta.hideSubtitle || !String(tr(meta, 'subtitle') || '').trim();
   renderTagline(meta);
-  setText('footer-name', name);
-  setText('footer-year', new Date().getFullYear());
+  renderFooter(meta);
   if (meta.name) {
     // initials from the English name: the logo is a Latin pixel font
     const initials = meta.name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -288,29 +289,66 @@ function filterProjects(f) {
   });
 }
 
-function renderSkills(skills) {
+function renderSkills(skills, meta) {
   const grid = document.getElementById('skills-grid');
   if (!grid || !skills) return;
+  // admin: Skills > Display - "lines" (default), "tiles" (3 per line) or "rings"
+  const style = { rings: 'rings', tiles: 'tiles' }[meta && meta.skillsStyle] || 'lines';
+  grid.classList.remove('skills-bars', 'skills-lines', 'skills-tiles', 'skills-rings');
+  if (style === 'rings') { renderSkillRings(grid, skills); return; }
+  grid.classList.add('skills-bars', 'skills-' + style);
   const PIPS = 10;
-  grid.innerHTML = skills.map(cat => `
+  // compact stat lines: name | 10-block bar | LVL (MAX at 10)
+  grid.innerHTML = skills.map(cat => {
+    const items = (cat.items || []).filter(it => it && it.name);
+    return `
     <div class="skill-category">
-      <h3 class="skill-cat-title">&#9670; ${esc(tr(cat, 'category'))}</h3>
-      <ul class="skill-list">
-        ${(cat.items || []).filter(it => it && it.name).map(item => {
+      <h3 class="skill-cat-title"><span class="skill-cat-dot"></span><span class="skill-cat-name">${esc(tr(cat, 'category'))}</span><span class="skill-cat-count">${items.length}</span></h3>
+      <ul class="skill-lines">
+        ${items.map(item => {
           const level = Math.max(0, Math.min(100, Number(item.level) || 0));
           const filled = Math.round(level / 100 * PIPS);
-          const pips = Array.from({ length: PIPS }, (_, i) => {
-            const on = i < filled;
-            const max = on && filled === PIPS;
-            return `<span class="skill-pip${max ? ' max' : ''}" data-on="${on ? 1 : 0}"></span>`;
-          }).join('');
+          const max = filled === PIPS;
+          const pips = Array.from({ length: PIPS }, (_, i) =>
+            `<span class="skill-pip${max ? ' max' : ''}" data-on="${i < filled ? 1 : 0}"></span>`).join('');
           return `
-          <li class="skill-item">
-            <div class="skill-head">
-              <span class="skill-name">${esc(tr(item, 'name'))}</span>
-              <span class="skill-lvl">LVL ${Math.round(level / 10)}</span>
-            </div>
-            <div class="skill-pips" data-filled="${filled}">${pips}</div>
+          <li class="skill-line${max ? ' max' : ''}" title="${esc(tr(item, 'name'))} - ${level}%">
+            <span class="skill-name">${esc(tr(item, 'name'))}</span>
+            <span class="skill-pips" data-filled="${filled}">${pips}</span>
+            <span class="skill-lvl">${max ? 'MAX' : `LV ${filled}`}</span>
+          </li>`;
+        }).join('')}
+      </ul>
+    </div>`;
+  }).join('');
+}
+
+/* each skill is a ring of 10 segments (like the old 10 blocks) lit up to its level, "L9" in the middle;
+   level 10 gets the third colour */
+const RING_SEGS = (() => {
+  const r = 42, gap = 7, arc = (deg) => { const a = (deg - 90) * Math.PI / 180; return [(50 + r * Math.cos(a)).toFixed(2), (50 + r * Math.sin(a)).toFixed(2)]; };
+  return Array.from({ length: 10 }, (_, i) => {
+    const [x1, y1] = arc(i * 36 + gap / 2), [x2, y2] = arc((i + 1) * 36 - gap / 2);
+    return `M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}`;
+  });
+})();
+function renderSkillRings(grid, skills) {
+  grid.classList.add('skills-rings');
+  grid.innerHTML = skills.map(cat => `
+    <div class="skill-category">
+      <h3 class="skill-cat-title"><span class="skill-cat-dot"></span><span class="skill-cat-name">${esc(tr(cat, 'category'))}</span><span class="skill-cat-count">${(cat.items || []).filter(it => it && it.name).length}</span></h3>
+      <ul class="skill-rings">
+        ${(cat.items || []).filter(it => it && it.name).map(item => {
+          const level = Math.max(0, Math.min(100, Number(item.level) || 0));
+          const lvl = Math.round(level / 10);
+          return `
+          <li class="skill-ring-item${lvl >= 10 ? ' max' : ''}" title="${esc(tr(item, 'name'))} - ${level}%">
+            <span class="skill-ring" data-on="1">
+              <svg viewBox="0 0 100 100" aria-hidden="true">${RING_SEGS.map((d, i) =>
+                `<path class="sr-seg" d="${d}" data-on="${i < lvl ? 1 : 0}" style="--i:${i}" />`).join('')}</svg>
+              <span class="sr-lvl">${lvl >= 10 ? '<b>MAX</b>' : `<small>LVL</small><b>${lvl}</b>`}</span>
+            </span>
+            <span class="skill-name">${esc(tr(item, 'name'))}</span>
           </li>`;
         }).join('')}
       </ul>

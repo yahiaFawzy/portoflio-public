@@ -19,8 +19,7 @@
   const p = projects[idx];
   const meta = (data && data.meta) || {};
 
-  setText('footer-name', tr(meta, 'name'));
-  setText('footer-year', new Date().getFullYear());
+  renderFooter(meta);
 
   const root = document.getElementById('case');
   if (!p) {

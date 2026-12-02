@@ -37,7 +37,7 @@ function rerender(data) {
   render(data);
   document.querySelectorAll('.project-card, .skill-category, .contact-link, .contact-copy-wrap, #tm-track').forEach(el => el.classList.add('reveal', 'visible'));
   document.querySelectorAll('.tl-item').forEach(el => el.classList.add('visible'));
-  document.querySelectorAll('.skill-pip[data-on="1"]').forEach(p => p.classList.add('on'));
+  document.querySelectorAll('.skill-pip[data-on="1"], .skill-ring').forEach(p => p.classList.add('on'));
   document.querySelectorAll('.stat-num').forEach(n => { n.textContent = n.dataset.target + '+'; });
   window._typewriterReset = true;   // start typing the new language's titles
 }
@@ -61,5 +61,5 @@ function setup(data, fx) {
   setupTilt();
   setupModal();
   setupSearch(data);
-  if (fx.miniGame) setupMiniGame();
+  if (fx.miniGame) setupMiniGame(fx.gameLevel, fx.gameRaise);
 }

@@ -46,6 +46,28 @@ function t(key) {
   return (d[LANG] && d[LANG][key]) ?? (d.en && d.en[key]) ?? key;
 }
 
+/* Footer line. admin: General > Footer - own text (empty = built-in), hide the small joke, hide the line */
+function renderFooter(meta) {
+  meta = meta || {};
+  setText('footer-name', tr(meta, 'name') || '');
+  setText('footer-year', new Date().getFullYear());
+  const own = (id, field) => {
+    const el = document.getElementById(id);
+    const v = String(tr(meta, field) || '').trim();
+    if (el && v) { el.removeAttribute('data-i18n'); el.textContent = v; }
+    return el;
+  };
+  own('footer-built', 'footerText');
+  const hint = own('footer-hint', 'footerHint');
+  if (hint) {
+    hint.hidden = !!meta.hideFooterHint;
+    const dot = document.getElementById('footer-hint-dot');
+    if (dot) dot.hidden = hint.hidden;
+  }
+  const line = document.getElementById('footer-line');
+  if (line) line.hidden = !!meta.hideFooter;
+}
+
 /* Content field in the current language, falling back to English: tr(project, 'title') */
 function tr(obj, field) {
   if (!obj) return '';
@@ -240,18 +262,62 @@ function applyTheme(name, save = true) {
   if (!THEME_IDS.includes(name)) name = THEME_IDS[0];
   document.documentElement.setAttribute('data-theme', name);
   if (save) { try { localStorage.setItem(THEME_KEY, name); } catch (_) {} }
-  document.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === name));
+  document.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('active', d.dataset.themeId === name));
+  paintThemeBtn(name);
   if (window._canvasBg) window._canvasBg.refreshColor();
 }
+/* ===== LIGHT / DARK quick switch: jumps between the last dark and the last light theme used ===== */
+const MODE_KEY = 'portfolio_mode_last';
+function isLightTheme(x) {
+  const h = String((x && x.bg) || '').replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(h)) return false;
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+}
+function setupModeButton() {
+  const btn = document.getElementById('mode-btn');
+  if (!btn) return;
+  const light = THEMES.filter(isLightTheme), dark = THEMES.filter(x => !isLightTheme(x));
+  if (!light.length || !dark.length) { btn.hidden = true; return; }   // nothing to switch between
+  btn.hidden = false;
+  let last = {};
+  try { last = JSON.parse(localStorage.getItem(MODE_KEY) || '{}') || {}; } catch (_) {}
+  const cur = () => THEMES.find(x => x.id === document.documentElement.getAttribute('data-theme'));
+  const sync = () => {
+    const c = cur(), isL = isLightTheme(c);
+    if (c) { last[isL ? 'light' : 'dark'] = c.id; try { localStorage.setItem(MODE_KEY, JSON.stringify(last)); } catch (_) {} }
+    const label = t(isL ? 'mode.dark' : 'mode.light');
+    btn.querySelector('.mode-ico').textContent = isL ? '\u263E' : '\u2600';
+    btn.querySelector('.mode-label').textContent = label;
+    btn.title = label; btn.setAttribute('aria-label', label);
+  };
+  btn.addEventListener('click', () => {
+    const want = isLightTheme(cur()) ? 'dark' : 'light';
+    const pool = want === 'light' ? light : dark;
+    applyTheme(pool.some(x => x.id === last[want]) ? last[want] : pool[0].id);
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+  sync();
+}
+/* the navbar palette button shows the colours of the theme in use */
+function paintThemeBtn(name) {
+  const dots = document.getElementById('theme-btn-dots');
+  const x = THEMES.find(t => t.id === name);
+  if (!dots || !x) return;
+  const cols = (x.swatch && x.swatch.length ? x.swatch : [x.accent]).slice(0, 3);
+  while (cols.length < 3) cols.push(cols[cols.length - 1]);
+  dots.innerHTML = [x.bg, ...cols].map(c => `<span style="background:${safeBg(c)}"></span>`).join('');
+}
 function buildThemeSwitcher(onPick) {
+  setupModeButton();
   const row = document.getElementById('theme-dots-row');
   const dots = document.getElementById('theme-btn-dots');
   const btn = document.getElementById('theme-btn');
   const panel = document.getElementById('theme-panel');
   const current = document.documentElement.getAttribute('data-theme');
-  if (dots) dots.innerHTML = THEMES.slice(0, 4).map(x => `<span style="background:${safeBg(x.accent)}"></span>`).join('');
+  paintThemeBtn(current);
   if (row) row.innerHTML = THEMES.map(x => `
-    <button class="t-dot${x.id === current ? ' active' : ''}" data-theme="${esc(x.id)}" title="${esc(x.title)}">
+    <button class="t-dot${x.id === current ? ' active' : ''}" data-theme-id="${esc(x.id)}" title="${esc(x.title)}">
       <span class="t-dot-circle" style="background:${safeBg(x.swatch ? `linear-gradient(135deg, ${x.swatch.join(', ')})` : x.accent)}"></span>
       <span class="t-dot-label">${esc(x.label)}</span>
     </button>`).join('');
@@ -264,8 +330,8 @@ function buildThemeSwitcher(onPick) {
     e.stopPropagation();
     const dot = e.target.closest('.t-dot');
     if (!dot) return;
-    applyTheme(dot.dataset.theme);
+    applyTheme(dot.dataset.themeId);
     panel.classList.remove('open');
-    if (onPick) onPick(dot.dataset.theme);
+    if (onPick) onPick(dot.dataset.themeId);
   });
 }

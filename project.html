@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- META:START (scripts/deploy.ps1 writes a copy of this page per project: case-<id>.html) -->
+  <title>Case Study</title>
+  <!-- META:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- fonts load without blocking the first paint -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@400;500&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@700&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="case-page">
+
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="hud-frame" aria-hidden="true">
+    <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+    <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+  </div>
+
+  <nav id="navbar" class="scrolled">
+    <a href="index.html" class="nav-logo" id="nav-logo">&#9664;<span class="accent">.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about" data-key="01" data-i18n="nav.about">About</a></li>
+      <li><a href="index.html#projects" data-key="03" data-i18n="nav.projects">Games</a></li>
+      <li><a href="index.html#contact" data-key="05" data-i18n="nav.contact">Connect</a></li>
+    </ul>
+    <div class="theme-switcher">
+      <button class="theme-btn" id="theme-btn" aria-label="Change theme" data-i18n-label="nav.theme">
+        <div class="theme-btn-dots" id="theme-btn-dots"></div>
+      </button>
+      <div class="theme-panel" id="theme-panel">
+        <p class="theme-panel-title" data-i18n="theme.title">Select Palette</p>
+        <div class="theme-dots-row" id="theme-dots-row"></div>
+      </div>
+    </div>
+    <button class="mode-btn" id="mode-btn" type="button" hidden><span class="mode-ico" aria-hidden="true"></span><span class="mode-label"></span></button>
+    <button class="lang-btn" id="lang-btn" hidden>ع</button>
+    <button class="hamburger" aria-label="Toggle menu" data-i18n-label="nav.menu">&#9776;</button>
+  </nav>
+
+  <main id="case" class="container">
+    <!-- filled by js/project.js -->
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden><img alt="" /></div>
+
+  <footer>
+    <p id="footer-line"><span id="footer-built" data-i18n="footer.built">Built with &#9829; &amp; caffeine by</span> <span class="accent" id="footer-name"></span> &mdash; <span id="footer-year"></span></p>
+  </footer>
+
+  <!-- Filled by scripts/deploy.ps1 (same data as data.json) so the page can be pre-rendered
+       and still works when opened as a file. Locally the page reads data.json. -->
+  <script id="portfolio-data" type="application/json"></script>
+
+  <script src="js/themes.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>

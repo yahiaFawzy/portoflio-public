@@ -19,6 +19,7 @@ function renderContact(contact) {
   const el = document.getElementById('contact-links');
   if (!el || !contact) return;
   window._formEmail = contact.email || '';
+  window._formKey = String(contact.formKey || '').trim();
   const wa = waNumber(contact.whatsapp);
   const items = [
     { icon: '&#9993;',   key: 'email',    val: contact.email,    href: contact.email    ? `mailto:${contact.email}` : null, copy: contact.email },
@@ -72,12 +73,11 @@ function setupContactForm() {
   const status = document.getElementById('form-status');
   if (!form) return;
 
-  // FormSubmit can take ~5 s to answer when it is "cold" and ~0.5 s once warm. Wake it up
-  // (and open the connection) as soon as the visitor starts filling the form, so by the
-  // time they press Send it answers quickly.
+  // FormSubmit (the fallback, used when there is no Web3Forms key) can take 5-10 s to answer when
+  // "cold" and ~0.5 s once warm, so wake it up as soon as the visitor starts filling the form.
   let warmed = false;
   form.addEventListener('focusin', () => {
-    if (warmed) return; warmed = true;
+    if (warmed || window._formKey) return; warmed = true;
     fetch('https://formsubmit.co/', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' }).catch(() => {});
   });
 
@@ -98,20 +98,36 @@ function setupContactForm() {
     status.style.color = 'var(--accent-2)';
     status.textContent = t('form.uplink');
 
-    // never leave the visitor waiting forever: after 20 s show the email address instead
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 20000);
+    const subject = `🎮 Portfolio message from ${d.name}`;
+    const post = async (url, body, ms) => {
+      // never leave the visitor waiting forever
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, {
+          method: 'POST', signal: ctrl.signal,
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+      } finally { clearTimeout(timer); }
+    };
+    const viaFormSubmit = () => post(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`,
+      { name: d.name, email: d.email, message: d.message, _subject: subject, _template: 'table' }, 20000);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
-        method: 'POST', signal: ctrl.signal,
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: d.name, email: d.email, message: d.message,
-          _subject: `🎮 Portfolio message from ${d.name}`, _template: 'table'
-        })
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+      if (window._formKey) {
+        // Web3Forms answers in well under a second; if it fails, try FormSubmit once
+        try {
+          await post('https://api.web3forms.com/submit',
+            { access_key: window._formKey, name: d.name, email: d.email, message: d.message, subject, from_name: 'Portfolio' }, 12000);
+        } catch (err) {
+          console.warn('Contact form: Web3Forms failed (' + (err && err.message) + '), trying FormSubmit');
+          await viaFormSubmit();
+        }
+      } else {
+        await viaFormSubmit();
+      }
 
       status.textContent = t('form.sent');
       status.style.color = 'var(--accent-2)';
@@ -124,7 +140,6 @@ function setupContactForm() {
       status.innerHTML = `${esc(t(inactive ? 'form.inactive' : 'form.failed'))} <a href="mailto:${esc(toEmail)}" style="color:var(--accent-2)" dir="ltr">${esc(toEmail)}</a>`;
       status.style.color = '#f87171';
     } finally {
-      clearTimeout(timer);
       if (btn) { btn.disabled = false; btn.innerHTML = orig; btn.classList.remove('sending'); }
     }
     setTimeout(() => { status.textContent = ''; }, 8000);

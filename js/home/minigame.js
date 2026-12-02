@@ -34,17 +34,25 @@ function readGameColors() {
 }
 
 /* opts: { width, height, scale, ground } — sizes in game pixels (each drawn `scale` screen px wide) */
+/* difficulty (admin: General > Game difficulty). easy = what the game was tuned to */
+const GAME_LEVELS = {
+  easy:   { speed: 0.12, max: 0.30, accel: 0.00002, gap: [8, 5],   pair: 0.2,  pairAfter: 200, bugBox: 0.22 },
+  normal: { speed: 0.15, max: 0.38, accel: 0.00004, gap: [6.5, 4], pair: 0.3,  pairAfter: 100, bugBox: 0.26 },
+  hard:   { speed: 0.18, max: 0.46, accel: 0.00007, gap: [5, 3.5], pair: 0.45, pairAfter: 40,  bugBox: 0.3 }
+};
 function makeRunner3D(canvas, opts) {
+  const L = GAME_LEVELS[opts.level] || GAME_LEVELS.easy;
   const ctx = canvas.getContext('2d');
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const S = opts.scale || 1, IDLE_DEPTH = opts.ground || 46;
+  const S = opts.scale || 1;
+  let IDLE_DEPTH = opts.ground || 46;
   const PZ = 1.7, ZFAR = 26, ZNEAR = 0.75;            // player depth, spawn depth, cull depth
   let W = opts.width, H = opts.height, LANE = 100;
   let hi = lsNum(GAME_HI_KEY), coinsTotal = lsNum(GAME_COINS_KEY);
   let state = 'ready';            // ready | playing | over
   let raf = 0, last = 0, running = false;
   let cam = 0;                    // 0 = idle view (low horizon), 1 = play view (camera tilted down)
-  let player, objs, dust, speed, dist, coins, spawnIn, gridShift = 0, farShift = 0, newBest, tipFrames, frame = 0;
+  let player, objs, dust, pops, speed, dist, coins, spawnIn, gridShift = 0, farShift = 0, newBest, tipFrames, frame = 0, coinPulse = 0;
   let stars = [], skyline = [], skylineW = 1;
   let colors = readGameColors();
 
@@ -68,6 +76,10 @@ function makeRunner3D(canvas, opts) {
     if (w) W = Math.max(160, Math.round(w));
     if (h) H = Math.max(160, Math.round(h));
     LANE = W < 420 ? W * 0.3 : Math.min(W * 0.2, 170);
+    // wide screens: the world sits higher so it is seen on the first screen (the Play button follows in CSS)
+    // raising applies on wide screens only; lowering (negative) applies everywhere
+    const r = opts.raise || 0;
+    IDLE_DEPTH = (opts.ground || 46) + (r < 0 || W * S >= 1100 ? r : 0);
     canvas.width = Math.round(W * S * dpr); canvas.height = Math.round(H * S * dpr);
     ctx.setTransform(S * dpr, 0, 0, S * dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
@@ -75,7 +87,7 @@ function makeRunner3D(canvas, opts) {
   }
   function reset() {
     player = { lane: 0, lx: 0, h: 0, vy: 0 };
-    objs = []; dust = []; speed = 0.12; dist = 0; coins = 0; spawnIn = 8; newBest = false; tipFrames = 240;
+    objs = []; dust = []; pops = []; coinPulse = 0; speed = L.speed; dist = 0; coins = 0; spawnIn = 8; newBest = false; tipFrames = 240;
   }
   const score = () => Math.floor(dist * 2);
   const ease = t => t * t * (3 - 2 * t);
@@ -91,6 +103,12 @@ function makeRunner3D(canvas, opts) {
       if (typeof blip === 'function') blip(620, 0.03);
     }
   }
+  // down arrow / swipe down: cancel the jump and drop straight back to the road
+  function drop() {
+    if (state !== 'playing' || player.h <= 0.001) return;
+    player.vy = Math.min(player.vy, -0.14);
+    if (typeof blip === 'function') blip(300, 0.025);
+  }
   function steer(d) {
     if (state !== 'playing') return;
     const n = Math.max(-1, Math.min(1, player.lane + d));
@@ -100,7 +118,7 @@ function makeRunner3D(canvas, opts) {
   /* ---- simulation (fixed 60 Hz steps) ---- */
   function spawnRow() {
     const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
-    const nBugs = (score() > 200 && Math.random() < 0.2) ? 2 : 1;   // two bugs in a row only later, and rarely
+    const nBugs = (score() > L.pairAfter && Math.random() < L.pair) ? 2 : 1;   // two bugs in a row: later and rarer on easy
     for (let i = 0; i < nBugs; i++) objs.push({ type: 'bug', lane: lanes[i], z: ZFAR, leg: Math.random() * 6 });
     if (Math.random() < 0.65) {   // a trail of coins in a free lane
       const lane = lanes[nBugs], n = 3 + Math.floor(Math.random() * 3);
@@ -110,7 +128,7 @@ function makeRunner3D(canvas, opts) {
   function step() {
     frame++;
     if (tipFrames > 0) tipFrames--;
-    speed = Math.min(0.3, speed + 0.00002);
+    speed = Math.min(L.max, speed + L.accel);
     dist += speed; gridShift = (gridShift + speed) % 1.5; farShift += speed * 6;
     player.lx += (player.lane - player.lx) * 0.25;
     if (player.h > 0 || player.vy > 0) {
@@ -120,22 +138,27 @@ function makeRunner3D(canvas, opts) {
         for (let i = 0; i < 6; i++) dust.push({ lx: player.lx + (Math.random() - 0.5) * 0.4, z: PZ, hy: 0, vx: (Math.random() - 0.5) * 0.02, vy: Math.random() * 0.03, life: 18 });
       }
     }
-    if ((spawnIn -= speed) <= 0) { spawnRow(); spawnIn = 8 + Math.random() * 5; }
+    if ((spawnIn -= speed) <= 0) { spawnRow(); spawnIn = L.gap[0] + Math.random() * L.gap[1]; }
     const near = Math.round(player.lx);
     for (const o of objs) {
       o.z -= speed;
       if (o.type === 'coin') o.spin += 0.12; else o.leg += 0.3;
-      const hitBox = o.type === 'coin' ? 0.4 : 0.22;   // generous with coins, forgiving with bugs
+      const hitBox = o.type === 'coin' ? 0.4 : L.bugBox;   // generous with coins, forgiving with bugs
       if (o.done || Math.abs(o.z - PZ) > hitBox || o.lane !== near) continue;
       if (o.type === 'coin' && player.h < 1.1) {
-        o.done = true; coins++;
-        if (typeof blip === 'function') blip(980, 0.03);
+        o.done = true; coins++; coinPulse = 14;
+        // pickup: a gold ring, sparks and a rising "+1" where the coin was
+        pops.push({ lx: o.lane, z: PZ, h: Math.max(player.h, 0.22) + 0.15, life: 32,
+          sparks: Array.from({ length: 8 }, (_, i) => ({ a: i / 8 * Math.PI * 2 + Math.random() * 0.3, v: 0.9 + Math.random() * 0.6 })) });
+        if (typeof blip === 'function') { blip(980, 0.03); setTimeout(() => blip(1480, 0.03), 60); }
         if (coins === 20 && typeof unlock === 'function') unlock('coin-collector', '🪙', t('game.achvCoins'));
       } else if (o.type === 'bug' && player.h < 0.3) { gameOver(); return; }
     }
     objs = objs.filter(o => o.z > ZNEAR && !(o.done && o.type === 'coin'));
     dust.forEach(d => { d.lx += d.vx; d.hy += d.vy; d.vy -= 0.003; d.z -= speed * 0.4; d.life--; });
     dust = dust.filter(d => d.life > 0);
+    pops.forEach(p => p.life--); pops = pops.filter(p => p.life > 0);
+    if (coinPulse > 0) coinPulse--;
   }
   function gameOver() {
     state = 'over';
@@ -191,21 +214,36 @@ function makeRunner3D(canvas, opts) {
       ctx.globalAlpha = e; ctx.fillStyle = c.road;
       ctx.beginPath(); ctx.moveTo(W / 2, hz); ctx.lineTo(b.x, b.y); ctx.lineTo(a.x, a.y); ctx.closePath(); ctx.fill();
     }
-    // grid: lines running to the vanishing point + cross lines moving towards the camera
-    ctx.strokeStyle = c.accent; ctx.lineWidth = 1 / S;
-    ctx.globalAlpha = c.light ? 0.35 : 0.5;
+    // a soft glow on the floor just under the horizon
+    const [ar, ag, ab] = hexRgb(c.accent);
+    const rgba = a => `rgba(${ar},${ag},${ab},${a})`;
+    const glow = ctx.createLinearGradient(0, hz, 0, hz + (H - hz) * 0.35);
+    glow.addColorStop(0, rgba(c.light ? 0.16 : 0.22)); glow.addColorStop(1, rgba(0));
+    ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.fillRect(0, hz, W, (H - hz) * 0.35);
+    // grid, drawn on whole device pixels so it stays sharp; faint far away, bright and thicker up close
+    const base = c.light ? 0.55 : 0.8;
+    const crisp = v => (Math.round(v * S) + 0.5) / S;
+    const fade = ctx.createLinearGradient(0, hz, 0, H);
+    fade.addColorStop(0, rgba(0)); fade.addColorStop(0.18, rgba(base * 0.35)); fade.addColorStop(1, rgba(base));
+    ctx.strokeStyle = fade; ctx.lineWidth = 1 / S;
     ctx.beginPath();
-    for (let i = -10; i <= 10; i++) {
+    for (let i = -12; i <= 12; i++) {
       const lx = i * 1.5;
       if (e > 0.5 && Math.abs(lx) < 1.6) continue;   // on the road only the lane lines are drawn
       const p = proj(lx, 0.5, hz);
       ctx.moveTo(W / 2, hz); ctx.lineTo(p.x, p.y);
     }
-    for (let z = 1.5 - gridShift + 0.5; z < ZFAR; z += 1.5) {
-      const y = Math.round(proj(0, z, hz).y) + 0.5;
-      ctx.moveTo(0, y); ctx.lineTo(W, y);
-    }
     ctx.stroke();
+    ctx.strokeStyle = c.accent;
+    for (let z = 1.5 - gridShift + 0.5; z < ZFAR; z += 1.5) {
+      const py = proj(0, z, hz).y, k = (py - hz) / (H - hz);   // 0 at the horizon, 1 at the bottom
+      if (k < 0.015) continue;
+      ctx.globalAlpha = base * (0.15 + 0.85 * k);
+      ctx.lineWidth = (k > 0.45 ? 2 : 1) / S;
+      const y = k > 0.45 ? Math.round(py * S) / S : crisp(py);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
     if (e > 0.01) {   // lane lines
       ctx.strokeStyle = c.accent2; ctx.globalAlpha = 0.8 * e; ctx.lineWidth = 1.5 / S;
       ctx.beginPath();
@@ -283,6 +321,23 @@ function makeRunner3D(canvas, opts) {
     ctx.font = font(px, ar); ctx.fillStyle = '#000'; ctx.fillText(str, x + 1, y + 1);
     ctx.fillStyle = color; ctx.fillText(str, x, y);
   }
+  function drawPops(hz) {
+    for (const p of pops) {
+      const t = 1 - p.life / 32, q = proj(p.lx, p.z, hz);
+      const cx = q.x, cy = q.y - p.h * LANE * q.s;
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 1.5 / S;
+      ctx.beginPath(); ctx.arc(cx, cy, 4 + t * 22, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fff3b0';
+      for (const s of p.sparks) {
+        const d = (6 + t * 26) * s.v;
+        ctx.fillRect(Math.round(cx + Math.cos(s.a) * d) - 1, Math.round(cy + Math.sin(s.a) * d) - 1, 2, 2);
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      text('+1', cx, cy - 10 - t * 26, 9, '#ffd23f', false);
+    }
+    ctx.globalAlpha = 1; ctx.textAlign = 'left';
+  }
   function coinIcon(x, y, r) {
     ctx.fillStyle = '#b8860b'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x, y, r * 0.8, 0, Math.PI * 2); ctx.fill();
@@ -303,13 +358,15 @@ function makeRunner3D(canvas, opts) {
     }
     if (!drawn) drawPlayer3D(c, hz);
     dust.forEach(d => { const p = proj(d.lx, d.z, hz); ctx.globalAlpha = d.life / 18; ctx.fillStyle = c.text; ctx.fillRect(p.x, p.y - d.hy * LANE * p.s, 1.5, 1.5); });
+    drawPops(hz);
     ctx.globalAlpha = 1;
     // HUD: under the navbar, left side (the Quit button is on the right)
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     const hy = 52;
     text(`${String(score()).padStart(5, '0')}  HI ${String(hi).padStart(5, '0')}`, 14, hy, 8, c.text, false);
-    coinIcon(20, hy + 18, 5);
-    text(`× ${coins}`, 30, hy + 18, 8, '#ffd23f', false);
+    const pulse = coinPulse / 14;
+    coinIcon(20, hy + 18, 5 + pulse * 2.5);
+    text(`× ${coins}`, 30 + pulse * 2, hy + 18, 8 + pulse * 3, pulse > 0 ? '#fff3b0' : '#ffd23f', false);
     ctx.textAlign = 'center';
     if (state === 'playing' && tipFrames > 0) {   // controls hint, under the score; touch screens get the swipe version
       const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
@@ -343,14 +400,14 @@ function makeRunner3D(canvas, opts) {
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   size(); reset();
   return {
-    jump, steer, run, pause, size, draw,
+    jump, drop, steer, run, pause, size, draw,
     get state() { return state; },
     start() { reset(); state = 'playing'; run(); },
     quit() { state = 'ready'; reset(); draw(); }
   };
 }
 
-function setupMiniGame() {
+function setupMiniGame(level, raise) {
   if (PRERENDER) return;
   const heroSec = document.getElementById('hero');
   const canvas = document.getElementById('hero-runner');
@@ -359,7 +416,10 @@ function setupMiniGame() {
   heroSec.classList.add('hero-world');
   const playBtn = document.getElementById('hero-play');
   if (playBtn) playBtn.hidden = false;
-  const game = makeRunner3D(canvas, { width: heroSec.clientWidth / SCALE, height: heroSec.clientHeight / SCALE, scale: SCALE, ground: 46 });
+  const game = makeRunner3D(canvas, { width: heroSec.clientWidth / SCALE, height: heroSec.clientHeight / SCALE, scale: SCALE, ground: 46, level, raise });
+  // the Play button follows the player: --game-raise on wide screens, --game-drop everywhere
+  heroSec.style.setProperty('--game-raise', Math.max(0, raise || 0) * SCALE + 'px');
+  heroSec.style.setProperty('--game-drop', Math.min(0, raise || 0) * SCALE + 'px');
   let playing = false;
 
   // while playing the page is locked on the title screen; Esc or the X button gives it back
@@ -395,7 +455,9 @@ function setupMiniGame() {
   canvas.addEventListener('pointerup', e => {
     if (!playing || !down) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y; down = null;
-    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) game.steer(dx > 0 ? 1 : -1); else game.jump();
+    if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) game.steer(dx > 0 ? 1 : -1);
+    else if (dy > 30 && dy > Math.abs(dx)) game.drop();   // swipe down: drop
+    else game.jump();
   });
   let rs = 0, lastW = 0, lastH = 0;
   // follow the hero's real size (window resize, fonts loading, language switch)
@@ -422,6 +484,7 @@ function setupMiniGame() {
       if (isJump(e)) game.jump();
       else if (k === 'ArrowLeft' || k === 'a') game.steer(-1);
       else if (k === 'ArrowRight' || k === 'd') game.steer(1);
+      else if (k === 'ArrowDown' || k === 's') game.drop();
       else if (k === 'Escape') quit();
       else if (!['PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', ' '].includes(k)) return;   // scroll keys do nothing
       e.preventDefault(); e.stopImmediatePropagation();
