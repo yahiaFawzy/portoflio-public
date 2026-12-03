@@ -173,6 +173,11 @@ function setText(id, val) { const el = document.getElementById(id); if (el) el.t
 /* ===== CASE STUDY LINKS ===== */
 /* Same rule as scripts/lib.ps1 (Get-PfSlug) - keep them in sync */
 function slugId(id) { return String(id ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, ''); }
+/* "Play" link: a Google Play page says Google Play; the App Store link is its own button */
+function playLabel(url, short) {
+  if (/(^|\.)play\.google\.com\//i.test(String(url).replace(/^https?:\/\//i, ''))) return t('proj.googlePlay');
+  return t(short ? 'proj.play' : 'proj.playNow');
+}
 function hasCaseStudy(p) { return !!(p && p.caseStudy && p.caseStudy.enabled && slugId(p.id)); }
 /* Live site: deploy generates case-<id>.html (own link preview). Locally: one template page. */
 function caseUrl(p) {

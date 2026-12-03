@@ -246,21 +246,11 @@ function renderProjects(projects) {
         <h3 class="project-title">${esc(tr(p, 'title'))}</h3>
         <p class="project-desc">${esc(tr(p, 'description'))}</p>
         <div class="project-tags">${(p.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
-        <div class="project-links">${projectLinks(p)}</div>
       </div>
     </article>`;
   }).join('');
 
   renderProjectFilters(projects);
-}
-
-function projectLinks(p) {
-  const out = [];
-  const play = safeUrl(p.playUrl), code = safeUrl(p.codeUrl);
-  if (hasCaseStudy(p)) out.push(`<a href="${esc(caseUrl(p))}" class="btn-icon btn-case">${esc(t('proj.case'))}</a>`);
-  if (play) out.push(`<a href="${esc(play)}" class="btn-icon" target="_blank" rel="noopener">${esc(t('proj.play'))}</a>`);
-  if (code) out.push(`<a href="${esc(code)}" class="btn-icon" target="_blank" rel="noopener">${esc(t('proj.code'))}</a>`);
-  return out.join('');
 }
 
 function renderProjectFilters(projects) {
@@ -344,8 +334,9 @@ function renderSkillRings(grid, skills) {
           return `
           <li class="skill-ring-item${lvl >= 10 ? ' max' : ''}" title="${esc(tr(item, 'name'))} - ${level}%">
             <span class="skill-ring" data-on="1">
-              <svg viewBox="0 0 100 100" aria-hidden="true">${RING_SEGS.map((d, i) =>
-                `<path class="sr-seg" d="${d}" data-on="${i < lvl ? 1 : 0}" style="--i:${i}" />`).join('')}</svg>
+              <svg viewBox="0 0 100 100" aria-hidden="true">${RING_SEGS.slice(lvl).map((d, i) =>
+                `<path class="sr-seg" d="${d}" data-on="0" />`).join('')}<g class="sr-lit">${RING_SEGS.slice(0, lvl).map((d, i) =>
+                `<path class="sr-seg" d="${d}" data-on="1" style="--i:${i}" />`).join('')}</g></svg>
               <span class="sr-lvl">${lvl >= 10 ? '<b>MAX</b>' : `<small>LVL</small><b>${lvl}</b>`}</span>
             </span>
             <span class="skill-name">${esc(tr(item, 'name'))}</span>
