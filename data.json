@@ -2,12 +2,12 @@
   "meta": {
     "name": "Yahia Fawzy",
     "titles": [
-      "Unity 3D Developer",
       "Senior Unity Developer",
-      "Team Leader",
+      "XR & Multiplayer Developer",
+      "Unity Team Lead",
       "VR / AR Specialist"
     ],
-    "subtitle": "Unity 3D Developer  7+ years experiences.",
+    "subtitle": "Senior Unity Developer with 7+ years building VR, AR, multiplayer and mobile experiences in Unity.",
     "avatar": "assets/profile/a291e7b1-bcd4-48da-8fec-e5cfa5788f97c-copy.jpg",
     "shareImage": "",
     "theme": "paper",
@@ -56,8 +56,8 @@
   },
   "about": {
     "bio": [
-      "Experienced Unity Developer with <strong>6+ years</strong> across junior, mid, senior, team-leader and technical-director roles. Strong in clean code, <strong>SOLID principles</strong> and design patterns, with deep Unity experience spanning <em>VR, AR and mobile</em> games.",
-      "Proven leadership in task delegation, code review, decision-making and project management. Passionate about building innovative, high-quality game experiences — and eager to deepen my expertise in the advanced math and physics behind complex game mechanics."
+      "Senior Unity Developer with <strong>7+ years</strong> building <em>VR, AR, multiplayer and mobile</em> experiences in Unity, including two team-lead roles. Strong in C#, <strong>SOLID</strong>, design patterns and performance optimization.",
+      "I ship production apps to the App Store and Google Play, and I build tools that make whole teams faster &mdash; my VR lab framework cut new-lab development from 3&ndash;4 weeks to about one week (~70%) for a team of 10&ndash;15 developers."
     ],
     "stats": [
       {
@@ -65,12 +65,16 @@
         "label": "Years Experience"
       },
       {
-        "value": 8,
-        "label": "Companies"
+        "value": 10,
+        "label": "Upwork Projects"
       },
       {
-        "value": 4,
+        "value": 2,
         "label": "Teams Led"
+      },
+      {
+        "value": 2,
+        "label": "Marraige"
       }
     ],
     "resumeUrl": "assets/docs/yahia-fawzy.pdf",
@@ -94,134 +98,237 @@
     {
       "role": "Senior Unity Developer",
       "company": "Zad Group",
-      "period": "Mar 2025 — Present",
+      "period": "Feb 2025 — Present",
       "current": true,
-      "description": "Building interactive Unity applications with meaningful social and educational impact. Designing and implementing scalable, value-driven systems and high-quality digital experiences for the community.",
+      "description": "One of two Unity developers on Suhba, a 3D multiplayer Quran-learning platform with live classes (App Store & Google Play). Built the core systems end to end: Photon networking, rooms and attendees, Agora live voice and video, avatar customization, session recording, in-app chat and 3D environments.",
       "tags": [
         "Unity",
-        "C#",
-        "Education",
+        "Photon",
+        "Agora",
+        "Mobile",
         "Remote"
-      ]
+      ],
+      "cv": {
+        "bullets": [
+          "**Suhba:** 3D multiplayer Quran-learning platform with live classes ([Google Play](https://play.google.com/store/apps/details?id=com.dirayaah.suhba2) · [App Store](https://apps.apple.com/us/app/%D8%B5%D8%AD%D8%A8%D8%A9-suhba/id6810332483)).",
+          "One of two Unity developers; built the app’s core systems end to end.",
+          "Built real-time networking, rooms and attendee management with Photon.",
+          "Integrated Agora for live voice and video in teacher-led sessions.",
+          "Built the avatar system with gender, skin-tone, clothing and accessory customization.",
+          "Implemented session recording, in-app chat and 3D environments (Masjid al-Haram–inspired, school).",
+          "Built camera controls and UI, including support for notched screens.",
+          "Use an AI-assisted workflow (Claude, internal AI agents) with peer code reviews."
+        ],
+        "location": "Remote"
+      }
     },
     {
       "role": "Senior Unity Developer",
       "company": "EKSON Technology",
-      "period": "Mar 2024 — Mar 2025",
+      "period": "Mar 2024 — Feb 2025",
       "current": false,
-      "description": "Led development of VR projects in Unity, delivering innovative, high-quality solutions. Built core systems and custom development tools that boosted team productivity and accelerated delivery.",
+      "description": "Developed VR chemistry, physics and biology lab apps for Meta Quest. Built a reusable VR lab framework and Unity Editor tools adopted by 10–15 developers, cutting new-lab development from 3–4 weeks to about one week (~70%).",
       "tags": [
         "Unity",
         "VR",
-        "C#",
-        "Tools"
-      ]
+        "Meta Quest",
+        "Editor Tools"
+      ],
+      "cv": {
+        "bullets": [
+          "Developed VR chemistry, physics and biology lab apps for Meta Quest.",
+          "Built a reusable VR lab framework and Unity Editor tools adopted by 10–15 developers, **cutting new-lab development time from 3–4 weeks to ~1 week (~70%).**",
+          "Developed core systems for the platform and supported the team in adopting them."
+        ],
+        "location": "Cairo, Egypt · On-site"
+      }
     },
     {
-      "role": "Team Leader — Unity Developer",
+      "role": "Unity Team Lead",
       "company": "Genesis Creations S.A.E",
       "period": "Oct 2023 — Jan 2024",
       "current": false,
-      "description": "Managed a team of Unity developers, owning timelines and successful delivery of complex projects. Led code reviews, approved Git commits, delegated tasks and built foundational systems and tools.",
+      "description": "Led a team of 4–5 Unity developers: task delegation, timelines and delivery. Implemented the game’s multiplayer with Photon (1v1 and team-vs-team), ran code reviews and approved Git merges, and built foundational systems and tools.",
       "tags": [
         "Unity",
         "Leadership",
-        "Git",
-        "Tools"
-      ]
+        "Photon",
+        "Code Review"
+      ],
+      "cv": {
+        "bullets": [
+          "Led a team of 4–5 Unity developers: task delegation, timelines and delivery.",
+          "Implemented the game’s multiplayer with Photon, including 1v1 and team-vs-team modes.",
+          "Ran code reviews and approved Git merges to keep coding standards high.",
+          "Built foundational systems and tools to speed up game development."
+        ],
+        "location": "Cairo, Egypt · Hybrid"
+      }
     },
     {
-      "role": "Team Leader — Unity Developer",
+      "role": "Unity Team Lead",
       "company": "Gigaverse",
-      "period": "May 2022 — Sep 2023",
+      "period": "Jan 2023 — Sep 2023",
       "current": false,
-      "description": "Led a remote team building gamification and e-learning applications powered by AR technology.",
+      "description": "Led a remote team of 3 developers building AR gamification and e-learning apps, and shipped Kuwaitar, an AR app on the iOS App Store, with AR Foundation and Vuforia. Joined as a part-time Senior Unity Developer before leading the team.",
       "tags": [
         "Unity",
-        "AR",
-        "E-Learning",
-        "Leadership"
-      ]
+        "AR Foundation",
+        "Vuforia",
+        "Leadership",
+        "Remote"
+      ],
+      "cv": {
+        "bullets": [
+          "Led a remote team of 3 developers building AR gamification and e-learning apps.",
+          "Shipped **Kuwaitar**, an AR app on the iOS App Store, using AR Foundation and Vuforia."
+        ],
+        "location": "Turkey · Remote · Joined as Senior Unity Developer (Part-time), Sep 2022 – Jan 2023"
+      }
     },
     {
       "role": "Senior Unity Developer",
       "company": "SYFT",
       "period": "Mar 2022 — Jan 2023",
       "current": false,
-      "description": "Created NFT-based experiences in Unity for web platforms. Led end-to-end development from concept and requirements gathering through implementation and integration.",
+      "description": "Built an NFT-based metaverse game in Unity for WebGL, owning systems end to end, from requirements gathering to implementation and integration.",
       "tags": [
         "Unity",
         "WebGL",
-        "NFT",
-        "C#"
-      ]
+        "Metaverse",
+        "Remote"
+      ],
+      "cv": {
+        "bullets": [
+          "Built an NFT-based metaverse game in Unity for WebGL, working with developers and project managers.",
+          "Owned systems end to end, from requirements gathering to implementation and integration."
+        ],
+        "location": "US · Remote"
+      }
     },
     {
-      "role": "Unity 3D Developer",
-      "company": "CyberDyme",
-      "period": "Apr 2021 — Apr 2022",
-      "current": false,
-      "description": "Built VR applications in collaboration with 3D modelers, backend developers and designers. Optimized VR experiences across diverse devices and platforms to boost engagement.",
-      "tags": [
-        "Unity",
-        "VR",
-        "Optimization"
-      ]
-    },
-    {
-      "role": "Unity 3D Developer",
+      "role": "Unity Developer",
       "company": "Bright Vision Technology",
       "period": "Jan 2021 — Mar 2022",
       "current": false,
-      "description": "Developed VR, AR and WebGL applications, collaborating closely with 3D modelers, backend developers and graphic designers.",
+      "description": "Developed VR, AR and WebGL applications with 3D artists, backend developers and designers. Built a VR shooting-training simulator featured by Al Arabiya, and an OSHA safety-training app in VR for Oculus and HTC Vive.",
       "tags": [
         "Unity",
         "VR",
         "AR",
         "WebGL"
-      ]
+      ],
+      "cv": {
+        "bullets": [
+          "Developed VR, AR and WebGL applications with 3D artists, backend developers and designers.",
+          "Built a VR shooting-training simulator that was featured by Al Arabiya.",
+          "Built an OSHA safety-training app in VR for Oculus and HTC Vive."
+        ],
+        "location": "Cairo, Egypt · On-site"
+      }
     },
     {
       "role": "Freelance Unity Developer",
       "company": "Upwork",
       "period": "Jul 2018 — May 2021",
       "current": false,
-      "description": "Top-rated freelance Unity developer delivering AR, VR and game projects for clients worldwide.",
+      "description": "Top Rated freelancer with a 100% Job Success Score across 10+ client projects in AR, VR and mobile games.",
       "tags": [
         "Unity",
         "Freelance",
         "AR / VR",
-        "Games"
-      ]
+        "Mobile"
+      ],
+      "cv": {
+        "bullets": [
+          "**Top Rated** freelancer with a **100% Job Success Score** across 10+ client projects in AR, VR and mobile games."
+        ],
+        "location": "Remote"
+      }
     }
   ],
   "projects": [
     {
-      "id": "vr-experiences",
-      "title": "VR Training & Experiences",
-      "genre": "VR / Simulation",
-      "description": "Immersive VR apps for HTC VIVE & Oculus Quest featuring advanced gameplay, custom physics and heavily optimized performance.",
+      "id": "suhba",
+      "title": "Suhba",
+      "genre": "Multiplayer / Education",
+      "year": "2025",
+      "featured": true,
+      "description": "3D multiplayer Quran-learning platform with live, teacher-led classes, live voice and video, custom avatars and 3D environments. On the App Store and Google Play.",
       "tags": [
         "Unity",
-        "C#",
+        "Photon",
+        "Agora",
+        "Mobile"
+      ],
+      "playUrl": "https://play.google.com/store/apps/details?id=com.dirayaah.suhba2",
+      "codeUrl": "",
+      "gradient": "linear-gradient(135deg, #0a1a12 0%, #10b981 100%)",
+      "gallery": [],
+      "caseStudy": {
+        "enabled": true,
+        "client": "Zad Group",
+        "team": "One of two Unity developers",
+        "challenge": "Live classes where a teacher and many students share one 3D space, talk, see each other and keep their place, on phones of every size.",
+        "role": "Built the app’s core systems end to end.",
+        "solution": "Photon for real-time networking, rooms and attendee management; Agora for live voice and video; an avatar system (gender, skin tone, clothing, accessories); session recording, in-app chat, Masjid al-Haram–inspired and school environments; camera controls and UI with notched-screen support.",
+        "results": [
+          {
+            "value": "2",
+            "label": "stores (App Store & Google Play)"
+          }
+        ]
+      },
+      "appStoreUrl": "https://apps.apple.com/us/app/%D8%B5%D8%AD%D8%A8%D8%A9-suhba/id6810332483"
+    },
+    {
+      "id": "vr-labs",
+      "title": "VR Science Labs",
+      "genre": "VR / Education",
+      "year": "2024",
+      "featured": true,
+      "description": "VR chemistry, physics and biology labs for Meta Quest, built on a reusable lab framework and Editor tools used by the whole team.",
+      "tags": [
+        "Unity",
         "VR",
-        "Photon"
+        "Meta Quest",
+        "Editor Tools"
       ],
       "playUrl": "",
       "codeUrl": "",
       "gradient": "linear-gradient(135deg, #1a0a2e 0%, #6c63ff 100%)",
-      "gallery": []
+      "gallery": [],
+      "caseStudy": {
+        "enabled": true,
+        "client": "EKSON Technology",
+        "team": "10–15 developers",
+        "challenge": "Every new lab took 3–4 weeks to build.",
+        "role": "Built the reusable VR lab framework, the Editor tools and the platform’s core systems, and helped the team adopt them.",
+        "solution": "A shared framework for lab interactions plus Unity Editor tools, so a new lab is mostly set up instead of coded from scratch.",
+        "results": [
+          {
+            "value": "~70%",
+            "label": "faster: 3–4 weeks → ~1 week per lab"
+          },
+          {
+            "value": "10–15",
+            "label": "developers using the framework"
+          }
+        ]
+      }
     },
     {
-      "id": "ar-learning",
-      "title": "AR Gamified Learning",
-      "genre": "AR / E-Learning",
-      "description": "Gamification and e-learning applications powered by AR, built and led with a remote team.",
+      "id": "kuwaitar",
+      "title": "Kuwaitar",
+      "genre": "AR / Mobile",
+      "year": "2023",
+      "featured": false,
+      "description": "AR app shipped on the iOS App Store, built with AR Foundation and Vuforia while leading a remote team at Gigaverse.",
       "tags": [
         "Unity",
-        "AR",
-        "C#",
-        "UX"
+        "AR Foundation",
+        "Vuforia",
+        "iOS"
       ],
       "playUrl": "",
       "codeUrl": "",
@@ -229,31 +336,17 @@
       "gallery": []
     },
     {
-      "id": "nft-web",
-      "title": "NFT Web Experiences",
-      "genre": "WebGL / Blockchain",
-      "description": "Interactive NFT-based experiences delivered in Unity for web platforms — from concept to full integration.",
-      "tags": [
-        "Unity",
-        "WebGL",
-        "NFT",
-        "C#"
-      ],
-      "playUrl": "",
-      "codeUrl": "",
-      "gradient": "linear-gradient(135deg, #2a0a1e 0%, #ff2e97 100%)",
-      "gallery": []
-    },
-    {
-      "id": "multiplayer",
-      "title": "Realtime Multiplayer",
-      "genre": "Multiplayer / Networking",
-      "description": "Networked multiplayer systems built with Photon for seamless real-time gameplay across platforms.",
+      "id": "pvp-multiplayer",
+      "title": "Multiplayer Game",
+      "genre": "Multiplayer / Games",
+      "year": "2023",
+      "featured": false,
+      "description": "Real-time multiplayer with Photon, with 1v1 and team-vs-team modes, built while leading a team of 4–5 Unity developers at Genesis Creations.",
       "tags": [
         "Unity",
         "Photon",
-        "C#",
-        "Netcode"
+        "Multiplayer",
+        "Leadership"
       ],
       "playUrl": "",
       "codeUrl": "",
@@ -261,15 +354,34 @@
       "gallery": []
     },
     {
-      "id": "editor-tools",
-      "title": "Custom Editor Toolkit",
-      "genre": "Tools / Pipeline",
-      "description": "Bespoke Unity Editor tools and foundational systems that accelerate development and team productivity.",
+      "id": "vr-shooting-sim",
+      "title": "VR Shooting Simulator",
+      "genre": "VR / Training",
+      "year": "2021",
+      "featured": false,
+      "description": "VR shooting-training simulator, featured by Al Arabiya.",
       "tags": [
         "Unity",
-        "C#",
-        "Editor",
-        "Addressables"
+        "VR",
+        "Simulation"
+      ],
+      "playUrl": "",
+      "codeUrl": "",
+      "gradient": "linear-gradient(135deg, #2a0a0a 0%, #ef4444 100%)",
+      "gallery": []
+    },
+    {
+      "id": "osha-vr",
+      "title": "OSHA Safety Training VR",
+      "genre": "VR / Training",
+      "year": "2021",
+      "featured": false,
+      "description": "Safety training in VR, following OSHA guidelines, for Oculus and HTC Vive.",
+      "tags": [
+        "Unity",
+        "VR",
+        "Oculus",
+        "HTC Vive"
       ],
       "playUrl": "",
       "codeUrl": "",
@@ -277,19 +389,20 @@
       "gallery": []
     },
     {
-      "id": "mobile-games",
-      "title": "Mobile Games",
-      "genre": "Mobile / Games",
-      "description": "Shipped mobile games with clean architecture, design patterns and performance optimization for low-end devices.",
+      "id": "nft-metaverse",
+      "title": "NFT Metaverse Game",
+      "genre": "WebGL / Metaverse",
+      "year": "2022",
+      "featured": false,
+      "description": "NFT-based metaverse game in Unity for WebGL, from requirements to implementation and integration.",
       "tags": [
         "Unity",
-        "C#",
-        "Mobile",
-        "Optimization"
+        "WebGL",
+        "Metaverse"
       ],
       "playUrl": "",
       "codeUrl": "",
-      "gradient": "linear-gradient(135deg, #1a0f00 0%, #f97316 100%)",
+      "gradient": "linear-gradient(135deg, #2a0a1e 0%, #ff2e97 100%)",
       "gallery": []
     }
   ],
@@ -306,7 +419,7 @@
           "level": 92
         },
         {
-          "name": "SOLID Principles",
+          "name": "SOLID",
           "level": 90
         },
         {
@@ -314,12 +427,16 @@
           "level": 88
         },
         {
-          "name": "Data Structures",
+          "name": "Data Structures & Algorithms",
+          "level": 81
+        },
+        {
+          "name": "Zenject / VContainer",
           "level": 82
         },
         {
-          "name": "Algorithms",
-          "level": 80
+          "name": "UniTask / async",
+          "level": 85
         },
         {
           "name": "C++",
@@ -332,20 +449,8 @@
       ]
     },
     {
-      "category": "Unity Engine",
+      "category": "Unity",
       "items": [
-        {
-          "name": "Scripting",
-          "level": 95
-        },
-        {
-          "name": "AR & VR",
-          "level": 92
-        },
-        {
-          "name": "UI Systems",
-          "level": 90
-        },
         {
           "name": "Physics",
           "level": 88
@@ -355,45 +460,103 @@
           "level": 85
         },
         {
-          "name": "Multiplayer (Photon)",
-          "level": 85
+          "name": "UI",
+          "level": 90
         },
         {
           "name": "Addressables",
           "level": 82
+        },
+        {
+          "name": "Editor Tooling",
+          "level": 90
+        },
+        {
+          "name": "Shader Graph",
+          "level": 75
+        },
+        {
+          "name": "DOTS / ECS",
+          "level": 65
         }
       ]
     },
     {
-      "category": "Tools & Teamwork",
+      "category": "XR",
       "items": [
+        {
+          "name": "Meta XR SDK",
+          "level": 90
+        },
+        {
+          "name": "XR Interaction Toolkit",
+          "level": 88
+        },
+        {
+          "name": "AR Foundation",
+          "level": 85
+        },
+        {
+          "name": "Vuforia",
+          "level": 78
+        }
+      ]
+    },
+    {
+      "category": "Multiplayer & Backend",
+      "items": [
+        {
+          "name": "Photon PUN",
+          "level": 90
+        },
+        {
+          "name": "Photon Fusion",
+          "level": 78
+        },
+        {
+          "name": "Netcode for GameObjects",
+          "level": 72
+        },
+        {
+          "name": "Agora",
+          "level": 82
+        },
+        {
+          "name": "Firebase",
+          "level": 75
+        },
+        {
+          "name": "PlayFab",
+          "level": 70
+        }
+      ]
+    },
+    {
+      "category": "Performance & Workflow",
+      "items": [
+        {
+          "name": "Profiling & Optimization",
+          "level": 88
+        },
         {
           "name": "Git",
           "level": 92
         },
         {
-          "name": "GitHub",
-          "level": 90
+          "name": "CI/CD",
+          "level": 72
         },
         {
-          "name": "Jira",
+          "name": "Jira / ClickUp",
           "level": 82
         },
         {
-          "name": "GitLab",
-          "level": 80
+          "name": "Code Review",
+          "level": 90
         },
         {
-          "name": "ClickUp",
-          "level": 80
-        },
-        {
-          "name": "Notion",
-          "level": 80
-        },
-        {
-          "name": "Plastic SCM",
-          "level": 75
+          "name": "Team Leadership",
+          "level": 88
         }
       ]
     }
@@ -404,10 +567,35 @@
     "whatsapp": "",
     "website": "",
     "github": "github.com/yahiaFawzy",
-    "linkedin": "linkedin.com/in/yahiafawzy",
+    "linkedin": "linkedin.com/in/yahia-fawzy-41b142165",
     "itch": "",
-    "location": "Cairo, Egypt",
+    "location": "Cairo, Egypt — open to remote & relocation",
     "formKey": "70eefc4d-1b98-4fb5-9979-228aa867ee35"
   },
-  "testimonials": []
+  "testimonials": [],
+  "cv": {
+    "highlights": [
+      {
+        "title": "~70% faster delivery",
+        "text": "VR lab framework used by 10–15 developers (3–4 weeks → ~1 week per lab)."
+      },
+      {
+        "title": "Shipped to stores",
+        "text": "Suhba (App Store & Google Play) and Kuwaitar (App Store)."
+      },
+      {
+        "title": "Real-time multiplayer",
+        "text": "Photon networking with Agora live voice/video; 1v1 and team modes."
+      },
+      {
+        "title": "Leadership & Upwork Top Rated",
+        "text": "Led teams of 3–5 developers; 100% Job Success across 10+ projects."
+      }
+    ],
+    "fields": {
+      "headline": "Senior Unity Developer | XR & Multiplayer | Team Lead",
+      "location": "Cairo, Egypt (open to remote & relocation)",
+      "summary": "Senior Unity Developer with 7+ years building VR, AR, multiplayer and mobile experiences in Unity, including two team-lead roles. Strong in C#, SOLID, design patterns and performance optimization; ships production apps and builds tools that make whole teams faster."
+    }
+  }
 }

@@ -46,7 +46,9 @@
   const links = [];
   const play = safeUrl(p.playUrl), code = safeUrl(p.codeUrl);
   if (safeUrl(p.webglUrl)) links.push(`<a href="#case-media" class="btn btn-primary btn-play-browser">${esc(t('play.inBrowser'))}</a>`);
-  if (play) links.push(`<a href="${esc(play)}" class="btn ${links.length ? 'btn-ghost' : 'btn-primary'}" target="_blank" rel="noopener">${esc(t('proj.playNow'))}</a>`);
+  if (play) links.push(`<a href="${esc(play)}" class="btn ${links.length ? 'btn-ghost' : 'btn-primary'}" target="_blank" rel="noopener">${esc(playLabel(play))}</a>`);
+  const ios = safeUrl(p.appStoreUrl);
+  if (ios) links.push(`<a href="${esc(ios)}" class="btn ${links.length ? 'btn-ghost' : 'btn-primary'}" target="_blank" rel="noopener">${esc(t('proj.appStore'))}</a>`);
   if (code) links.push(`<a href="${esc(code)}" class="btn btn-ghost" target="_blank" rel="noopener">${esc(t('proj.viewCode'))}</a>`);
   if (videoLink) links.push(`<a href="${esc(videoLink)}" class="btn btn-ghost" target="_blank" rel="noopener">${esc(t('proj.watch'))}</a>`);
 

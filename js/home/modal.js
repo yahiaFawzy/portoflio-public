@@ -9,7 +9,6 @@ function setupModal() {
   if (!grid || !overlay) return;
 
   grid.addEventListener('click', e => {
-    if (e.target.closest('.project-links a')) return; // real links work without the modal
     const card = e.target.closest('.project-card');
     if (card) openModal(+card.dataset.idx);
   });
@@ -83,7 +82,9 @@ function openModal(idx) {
   const cls = () => { const c = primaryUsed ? 'btn-ghost' : 'btn-primary'; primaryUsed = true; return c; };
   if (safeUrl(p.webglUrl)) links.push(`<a href="#" class="btn ${cls()} btn-play-browser">${esc(t('play.inBrowser'))}</a>`);
   if (hasCaseStudy(p)) links.push(`<a href="${esc(caseUrl(p))}" class="btn ${cls()}">${esc(t('proj.readCase'))}</a>`);
-  if (play) links.push(`<a href="${esc(play)}" class="btn ${cls()}" target="_blank" rel="noopener">${esc(t('proj.playNow'))}</a>`);
+  if (play) links.push(`<a href="${esc(play)}" class="btn ${cls()}" target="_blank" rel="noopener">${esc(playLabel(play))}</a>`);
+  const ios = safeUrl(p.appStoreUrl);
+  if (ios) links.push(`<a href="${esc(ios)}" class="btn ${cls()}" target="_blank" rel="noopener">${esc(t('proj.appStore'))}</a>`);
   if (code) links.push(`<a href="${esc(code)}" class="btn btn-ghost" target="_blank" rel="noopener">${esc(t('proj.viewCode'))}</a>`);
   if (videoLink) links.push(`<a href="${esc(videoLink)}" class="btn btn-ghost" target="_blank" rel="noopener">${esc(t('proj.watch'))}</a>`);
   document.getElementById('modal-links').innerHTML = links.join('');

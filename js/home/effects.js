@@ -154,7 +154,7 @@ function setupSkillBars() {
   const obs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.skill-ring').forEach((ring, i) => setTimeout(() => ring.classList.add('on'), i * 90));
+        entry.target.querySelectorAll('.skill-ring').forEach((ring, i) => setTimeout(() => ring.classList.add('on'), i * 60));
         entry.target.querySelectorAll('.skill-pips').forEach(row => {
           [...row.querySelectorAll('.skill-pip')].forEach((pip, i) => {
             if (pip.dataset.on === '1') setTimeout(() => pip.classList.add('on'), i * 70);
